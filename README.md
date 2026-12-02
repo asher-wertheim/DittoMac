@@ -42,7 +42,7 @@ Privacy is the core design choice.
 
 Requires macOS 13 Ventura or later.
 
-1. Download the latest `DittoMac-x.x.x.dmg` from [Releases](../../releases/latest).
+1. Download the latest `DittoMac-x.x.x.dmg` from [Releases](https://github.com/asher-wertheim/DittoMac/releases/latest). The DMG is built for Apple silicon Macs. On an Intel Mac, build from source.
 2. Open the DMG and drag **DittoMac** into **Applications**.
 3. Open it for the first time. DittoMac is not notarized by Apple, so macOS blocks a normal double-click:
    - **macOS 13 and 14:** right-click (or Control-click) DittoMac in Applications, choose **Open**, then click **Open** again.
@@ -81,8 +81,26 @@ Requires Swift 5.10 or later (Xcode command line tools).
 
 The build is ad-hoc signed. After each rebuild, macOS asks you to approve Accessibility access again.
 
+GitHub Actions builds the DMG on every push ([build.yml](.github/workflows/build.yml)). A tag like `v1.0.0` publishes it as a release.
+
+| Path | Contents |
+| --- | --- |
+| `Sources/DittoMac/Services` | Clipboard monitor, store, hotkeys, paste and LAN sync |
+| `Sources/DittoMac/UI` | The popup, preferences and menu bar icon |
+| `Sources/DittoMac/Models`, `Persistence` | Clip data and the SQLite database |
+| `Scripts` | Build the app, the DMG and the icon |
+| `docs/screenshots` | README images |
+
 **Built with:** Swift, AppKit, SwiftUI, [GRDB](https://github.com/groue/GRDB.swift) (SQLite), Network framework (Bonjour) and CryptoKit.
 
 ## Credits
 
 Inspired by [Ditto](https://ditto-cp.sourceforge.io), the open-source clipboard manager for Windows. DittoMac is an independent project. It is not affiliated with Ditto or its authors and shares no code with it.
+
+## How it was built
+
+DittoMac brings the Ditto way of working to the Mac, with privacy as the core design choice. I planned the features and made the product and design calls. The code was written with [Claude Code](https://claude.com/claude-code), an AI coding assistant. See the [changelog](CHANGELOG.md).
+
+## License
+
+Copyright (c) 2026 Asher Wertheim. All rights reserved. See [LICENSE](LICENSE).
