@@ -29,11 +29,13 @@ rm -f "${RW_DMG}" "${FINAL_DMG}"
 hdiutil create -volname "${VOLUME_NAME}" -srcfolder "${STAGING_DIR}" -ov -fs HFS+ -format UDRW "${RW_DMG}"
 
 echo "==> Mounting and styling window layout"
+# CI runners cannot script Finder, so the DMG there keeps the default layout.
 MOUNT_OUTPUT=$(hdiutil attach "${RW_DMG}" -readwrite -noverify -noautoopen)
 DEVICE=$(echo "$MOUNT_OUTPUT" | grep -E '^/dev/' | sed -n '1p' | awk '{print $1}')
 
 sleep 1
 
+if [ "${CI:-}" != "true" ]; then
 osascript <<OSA
 tell application "Finder"
     tell disk "${VOLUME_NAME}"
@@ -63,6 +65,7 @@ tell application "Finder"
     end tell
 end tell
 OSA
+fi
 
 echo "==> Waiting for Finder to flush .DS_Store before unmounting"
 sync
